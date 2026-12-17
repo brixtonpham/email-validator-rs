@@ -1,0 +1,44 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "email-validator-rs"
+version = "0.1.0"
+description = "Fast, RFC 5321/5322/6531 + IDNA UTS-46 Rust drop-in replacement for email-validator with GIL-released Rayon batch validation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Brixton Pham", email = "117471232+brixtonpham@users.noreply.github.com" },
+]
+keywords = ["email", "email-validator", "pydantic", "fastapi", "idna", "rust", "pyo3", "rayon"]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Communications :: Email",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/brixtonpham/email-validator-rs"
+Repository = "https://github.com/brixtonpham/email-validator-rs"
+Issues = "https://github.com/brixtonpham/email-validator-rs/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "email_validator_rs._core"
+features = ["extension-module"]
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

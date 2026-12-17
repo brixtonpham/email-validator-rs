@@ -1,0 +1,32 @@
+[package]
+name = "email-validator-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Fast, RFC 5321/5322/6531 + IDNA UTS-46 Rust drop-in replacement for Python's email-validator with GIL-released Rayon batch validation"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/email-validator-rs"
+keywords = ["email", "email-validator", "pydantic", "idna", "pyo3"]
+categories = ["parsing", "text-processing", "web-programming"]
+
+[lib]
+name = "email_validator_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+idna = "1.0"
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py39"] }
+rayon = "1.10"
+unicode-normalization = "0.1"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
